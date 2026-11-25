@@ -19,6 +19,7 @@
 
 <meta name="theme-color" content="#0E0E10">
 
+<link rel="preload" href="/fonts/WhyteInktrap-Heavy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -253,6 +254,95 @@
   #instalar .compartir svg{width:100%;height:100%;display:block}
   /* en iPhone los pasos van alineados a la izquierda: se leen mejor */
   #instalar.ios .ins-card .txt > span{text-align:left}
+
+
+  /* ===================== LA INTRO (WOW) =====================
+     Lo primero que ve quien escanea el QR: "Sos el numero N en entrar"
+     (N sale del golden ticket) y el numero corre hasta 80.000 empresas.
+     Dura 10 segundos y se cierra sola.
+     Despues aparece el cartel de instalar. No se muestra dentro de la
+     app instalada ni se repite si la persona recarga en la misma hora.
+     Para probarla de nuevo: /piloto.html?intro=1 ====================== */
+  #intro{
+    position:fixed; inset:0; z-index:10000;
+    background:#0E0E10; color:#F2EFE9;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:max(1.6rem,env(safe-area-inset-top)) max(1.6rem,env(safe-area-inset-right))
+            max(2.4rem,env(safe-area-inset-bottom)) max(1.6rem,env(safe-area-inset-left));
+    overflow:hidden; font-family:var(--sans);
+    transition:opacity .45s ease;
+  }
+  #intro[hidden]{display:none}
+  #intro.fuera{opacity:0; pointer-events:none}
+  #intro .cuenta{display:flex; flex-direction:column; gap:.4rem}
+  #intro .arriba, #intro .abajo{margin:0; font-weight:600; letter-spacing:-.02em; line-height:1.15;
+                  font-size:clamp(1.6rem,7.4vw,2.6rem); max-width:16ch;
+                  opacity:0; transform:translateY(.4em); transition:opacity .35s ease, transform .45s cubic-bezier(.2,1.2,.4,1)}
+  #intro .arriba.ver, #intro .abajo.ver{opacity:1; transform:none}
+  #intro .numero{margin:0; font-weight:900; letter-spacing:-.05em; line-height:.92;
+                 font-size:clamp(7rem,40vw,15rem); font-variant-numeric:tabular-nums; white-space:nowrap;
+                 opacity:0; transform:scale(2.2); transition:transform .3s cubic-bezier(.2,1.5,.4,1), opacity .15s linear, color .3s}
+  #intro .numero.ver{opacity:1; transform:none}
+  #intro .numero.grande{font-size:clamp(4.2rem,22vw,9rem); color:#C6F24E}
+  #intro .abajo em{font-style:normal; color:#C6F24E}
+  #intro .firma .lema-f{display:block; font-family:var(--serif); font-style:italic; font-size:clamp(1.1rem,4.6vw,1.5rem);
+                        margin-top:.5rem; opacity:0; transition:opacity .4s ease .25s}
+  #intro.firmado .firma .lema-f{opacity:1}
+  #intro .frase{font-weight:900; letter-spacing:-.04em; line-height:1.02; font-size:clamp(3rem,15vw,6rem)}
+  #intro .frase p{margin:0}
+  #intro .l2{margin-top:.25em}
+  #intro .pal{display:inline-block; opacity:0; transform:translateY(.35em);
+              transition:opacity .35s ease, transform .45s cubic-bezier(.2,1.2,.4,1)}
+  #intro .pal.ver{opacity:1; transform:none}
+  #intro .tachable{position:relative; transition:opacity .35s ease, transform .45s cubic-bezier(.2,1.2,.4,1), color .3s}
+  #intro.tachado .tachable{color:#6B6459}
+  #intro .l2 em{font-style:normal; color:#0E0E10; background:linear-gradient(#C6F24E,#C6F24E) no-repeat left / 0% 100%;
+                padding:0 .1em; transition:background-size .6s cubic-bezier(.7,0,.3,1), color .2s}
+  #intro .l2 em{color:#F2EFE9}
+  #intro.subraya .l2 em{background-size:100% 100%; color:#0E0E10}
+  #intro .firma{position:absolute; left:max(1.6rem,env(safe-area-inset-left)); bottom:max(2.6rem,calc(env(safe-area-inset-bottom) + 1.6rem))}
+  #intro .firma .marca-int{font-size:clamp(1.6rem,7vw,2.4rem)}
+  #intro.firmado .firma .marca-int{transform:scale(1); opacity:1}
+  #intro .esc{position:absolute; inset:0; display:flex; flex-direction:column;
+              justify-content:center; padding:inherit; opacity:0; transition:opacity .35s ease}
+  #intro .esc.ver{opacity:1}
+  #intro .rotulo{font-family:var(--ui); font-size:.7rem; letter-spacing:.22em; text-transform:uppercase;
+                 color:#9C9488; margin-bottom:1.1rem}
+  #intro .aviso{position:relative; font-family:var(--serif); font-style:italic; font-size:clamp(1.5rem,6.6vw,2.4rem);
+                line-height:1.28; max-width:22ch; min-height:7.7em}
+  #intro .aviso .cursor{display:inline-block; width:.06em; height:1em; background:#F2EFE9;
+                        vertical-align:-.12em; margin-left:.05em; animation:titila .7s steps(1) infinite}
+  @keyframes titila{50%{opacity:0}}
+  #intro .tacha{position:absolute; left:-.2em; right:-.2em; top:46%; height:.16em; background:#EC6A7C;
+                transform:scaleX(0) rotate(-4deg); transform-origin:left center; transition:transform .35s cubic-bezier(.7,0,.3,1)}
+  #intro.tachado .tacha{transform:scaleX(1) rotate(-4deg)}
+  #intro.tachado .aviso{color:#6B6459}
+  #intro .sello{position:absolute; right:max(1.2rem,env(safe-area-inset-right)); bottom:24%;
+                font-weight:900; font-size:clamp(3.2rem,17vw,6rem); letter-spacing:-.03em; line-height:1;
+                color:#EC6A7C; border:.09em solid #EC6A7C; padding:.06em .18em .1em; border-radius:.12em;
+                transform:rotate(-12deg) scale(2.6); opacity:0;
+                transition:transform .28s cubic-bezier(.2,1.6,.4,1), opacity .12s linear}
+  #intro.tachado .sello{transform:rotate(-12deg) scale(1); opacity:1}
+  #intro.tiembla{animation:tiembla .32s linear}
+  @keyframes tiembla{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}
+                     60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,3px)}}
+  #intro .golpe{font-weight:900; letter-spacing:-.04em; line-height:1.02;
+                font-size:clamp(2.9rem,14.5vw,5.6rem); max-width:11ch}
+  #intro .golpe em{font-style:normal; background:#C6F24E; color:#0E0E10; padding:0 .12em;
+                   box-decoration-break:clone; -webkit-box-decoration-break:clone}
+  #intro .golpe .chico{display:block; font-family:var(--ui); font-weight:500; font-size:clamp(1rem,4.4vw,1.25rem);
+                       letter-spacing:0; line-height:1.45; color:#9C9488; margin-top:1.2rem; max-width:28ch}
+  #intro .marca-int{display:inline-block; font-weight:900; letter-spacing:-.035em; line-height:1;
+                    font-size:clamp(3rem,15.5vw,7rem); white-space:nowrap; background:#C6F24E; color:#0E0E10; padding:.08em .16em .1em;
+                    transform:scale(.6); opacity:0; transition:transform .45s cubic-bezier(.2,1.4,.4,1), opacity .2s}
+  #intro .esc.ver .marca-int{transform:scale(1); opacity:1}
+  #intro .lema{font-family:var(--serif); font-style:italic; font-size:clamp(1.4rem,6vw,2.1rem); margin-top:1.2rem}
+  #intro .barra-t{position:absolute; left:0; bottom:0; height:4px; width:100%; background:#C6F24E;
+                  transform-origin:left; transform:scaleX(0)}
+  #intro.corre .barra-t{transform:scaleX(1); transition:transform 10s linear}
+  @media (prefers-reduced-motion: reduce){
+    #intro *, #intro{transition:none !important; animation:none !important}
+  }
 
   /* ===== portada de la app ===== */
   .hero-frase{font-family:var(--sans);font-weight:900;letter-spacing:-.035em;
@@ -1431,15 +1521,125 @@ sb.auth.onAuthStateChange((evento) => {
    si viene del QR sin sesion, tiene que sobrevivir la vuelta de Google. */
 ticketDeLaUrl();
 
+/* ===================== LA INTRO (WOW) =====================
+   Diez segundos, un numero que crece, y se cierra sola. Recien ahi aparece
+   el cartel de instalar. Mientras tanto arrancar() ya corre por detras:
+   cuando la intro termina, el golden ticket del QR ya esta canjeado. */
+const INTRO_VISTA = 'heychar_intro_vista';
+function introPrimero(despues){
+  const caja = $('intro');
+  let mostrar = !!caja;
+  let forzar = false;
+  try { forzar = new URLSearchParams(location.search).get('intro') === '1'; } catch (e) {}
+  try {
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) mostrar = false;
+  } catch (e) {}
+  try {
+    const vista = parseInt(localStorage.getItem(INTRO_VISTA) || '0', 10);
+    if (vista && Date.now() - vista < 60 * 60 * 1000) mostrar = false;   // ya la vio en la ultima hora
+  } catch (e) {}
+  if (forzar && caja) mostrar = true;
+  if (!mostrar){ despues(); return; }
+
+  try { localStorage.setItem(INTRO_VISTA, String(Date.now())); } catch (e) {}
+  track('app_intro_vista', {});
+
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const zumba = patron => { try { navigator.vibrate && navigator.vibrate(patron); } catch (e) {} };
+  const T = (ms, fn) => setTimeout(fn, ms);
+
+  /* El numero sale del golden ticket del QR: HEYCHAR-005-XXXX es el 5.
+     ?n=12 lo pisa (para probar o para forzar uno en el escenario).
+     Sin numero, la frase pasa a "Sos de los primeros". */
+  let n = 0;
+  try {
+    const forzado = parseInt(new URLSearchParams(location.search).get('n') || '', 10);
+    const m = /HEYCHAR-(\d{3})/i.exec(ticketDeLaUrl() || '');
+    n = forzado > 0 ? forzado : (m ? parseInt(m[1], 10) : 0);
+  } catch (e) {}
+  const META = 80000;
+  const miles = v => v.toLocaleString('es-AR');
+  if (n > 0){
+    $('introArribaTxt').textContent = 'Sos el número';
+    $('introNumero').textContent = miles(n);
+  } else {
+    $('introArribaTxt').textContent = 'Sos de los primeros';
+    $('introNumero').textContent = '1';
+    n = 1;
+  }
+  $('introAbajo').textContent = 'en entrar a HEY!\u00a0CHAR.';
+
+  caja.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  requestAnimationFrame(() => requestAnimationFrame(() => caja.classList.add('corre')));
+
+  const arriba = $('introArriba'), num = $('introNumero'), abajo = $('introAbajo');
+  const finalTexto = () => {
+    $('introArribaTxt').textContent = '¿Te imaginás cuando seamos';
+    num.textContent = '+' + miles(META);
+    num.classList.add('grande');
+    abajo.innerHTML = '<em>empresas</em>?';
+  };
+
+  if (quieto){
+    [arriba, num, abajo].forEach(e => e.classList.add('ver'));
+    T(4000, finalTexto);
+    T(4000, () => caja.classList.add('firmado'));
+  } else {
+    T(300, () => arriba.classList.add('ver'));
+    T(800, () => { num.classList.add('ver'); zumba(80); });
+    T(1700, () => abajo.classList.add('ver'));
+    // 0:03,6 cambia la pregunta y el numero corre de n a 80.000
+    T(3600, () => {
+      arriba.classList.remove('ver'); abajo.classList.remove('ver');
+      T(350, () => {
+        $('introArribaTxt').textContent = '¿Te imaginás cuando seamos';
+        arriba.classList.add('ver');
+        num.classList.add('grande');
+        const t0 = performance.now(), dura = 2300;
+        const paso = ahora => {
+          const x = Math.min(1, (ahora - t0) / dura);
+          const e = 1 - Math.pow(1 - x, 3);                // arranca rapido y frena al llegar
+          num.textContent = '+' + miles(Math.round(n + (META - n) * e));
+          if (x < 1) requestAnimationFrame(paso);
+          else { finalTexto(); abajo.classList.add('ver'); caja.classList.add('tiembla'); zumba([60, 40, 160]); }
+        };
+        requestAnimationFrame(paso);
+      });
+    });
+    T(7000, () => caja.classList.remove('tiembla'));
+    T(7200, () => caja.classList.add('firmado'));
+  }
+
+  // 0:10 se va sola y aparece la instalacion
+  T(10000, () => {
+    caja.classList.add('fuera');
+    document.documentElement.style.overflow = '';
+    despues();
+    T(500, () => { caja.hidden = true; });
+    track('app_intro_terminada', {});
+  });
+}
+
 /* Instalar la app es LO PRIMERO que se ofrece, antes del login y antes del
-   ticket. El orden es: instalo -> abro -> pongo el codigo -> cargo el brief.
+   ticket. El orden es: intro -> instalo -> abro -> pongo el codigo -> cargo el brief.
    Ofrecerlo recien al final era pedirselo a quien ya no lo necesitaba. */
-ofrecerInstalar();
+introPrimero(ofrecerInstalar);
 
 arrancar().catch(() => {
   ver('vEntrar');
 });
 </script>
+
+<div id="intro" role="dialog" aria-modal="true" aria-label="Sos de los primeros en entrar a HEY! CHAR" hidden>
+  <div class="cuenta">
+    <p class="arriba" id="introArriba"><span id="introArribaTxt">Sos el número</span></p>
+    <p class="numero" id="introNumero">5</p>
+    <p class="abajo" id="introAbajo">en entrar a HEY! CHAR.</p>
+  </div>
+  <div class="firma"><span class="marca-int">HEY! CHAR</span><span class="lema-f">Curamos legitimidad.</span></div>
+  <div class="barra-t" aria-hidden="true"></div>
+</div>
 
 <div id="instalar" role="dialog" aria-modal="true" aria-label="Instalar la aplicación">
   <div class="ins-card">
