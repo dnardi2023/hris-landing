@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nos vemos mañana. · HEY! CHAR</title>
+<meta name="description" content="HEY! CHAR · HR Influence Strategy">
+<meta name="robots" content="noindex">
+
+<!-- La tarjeta que arma LinkedIn cuando se pega el link -->
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="HEY! CHAR">
+<meta property="og:title" content="Nos vemos mañana.">
+<meta property="og:description" content="HEY! CHAR · HR Influence Strategy">
+<meta property="og:url" content="https://hrinfluencestrategy.com.ar/manana.html">
+<meta property="og:image" content="https://hrinfluencestrategy.com.ar/img/manana-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:video" content="https://hrinfluencestrategy.com.ar/video/manana.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1920">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nos vemos mañana.">
+<meta name="twitter:description" content="HEY! CHAR · HR Influence Strategy">
+<meta name="twitter:image" content="https://hrinfluencestrategy.com.ar/img/manana-og.jpg">
+
+<style>
+  :root{ --negro:#0E0E10; --crema:#F2EFE9; --lima:#C6F24E; --tenue:#6B6459; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ height:100%; background:var(--negro); color:var(--crema);
+             font-family:'Inter',system-ui,-apple-system,sans-serif;
+             -webkit-font-smoothing:antialiased; }
+  body{ display:grid; place-items:center; padding:16px; }
+
+  .marco{ position:relative; width:min(100%, 420px); aspect-ratio:9/16;
+          background:#000; border-radius:14px; overflow:hidden;
+          box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  video{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* La tapa: el navegador no deja arrancar con sonido solo, hace falta un toque.
+     Como en este video el audio es la mitad del efecto, el botón lo enciende. */
+  #tapa{ position:absolute; inset:0; display:grid; place-items:center; gap:0;
+         background:rgba(14,14,16,.66); cursor:pointer; border:0; width:100%;
+         font-family:inherit; color:var(--crema); }
+  #tapa .centro{ display:flex; flex-direction:column; align-items:center; gap:22px; }
+  #tapa .boton{ width:88px; height:88px; border-radius:50%; background:var(--lima);
+                display:grid; place-items:center; }
+  #tapa svg{ width:34px; height:34px; margin-left:5px; }
+  #tapa .pie{ font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--crema);
+               text-shadow:0 2px 14px rgba(0,0,0,.9); }
+  #tapa .vol{ font-size:11.5px; letter-spacing:.14em; color:#9C9488;
+               text-shadow:0 2px 14px rgba(0,0,0,.9); }
+  #tapa[hidden]{ display:none; }
+
+  .firma{ margin-top:22px; text-align:center; }
+  .firma p{ font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--tenue); }
+  .firma a{ color:var(--tenue); text-decoration:none; border-bottom:1px solid #2A2A2E; }
+  .firma a:hover{ color:var(--crema); }
+</style>
+</head>
+<body>
+
+<div>
+  <div class="marco">
+    <video id="v" playsinline preload="auto"
+           poster="img/manana-og.jpg" src="video/manana.mp4"></video>
+    <button id="tapa" aria-label="Reproducir con sonido">
+      <span class="centro">
+        <span class="boton">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#0E0E10"/></svg>
+        </span>
+        <span class="pie">Tocá para empezar</span>
+        <span class="vol">Subí el volumen</span>
+      </span>
+    </button>
+  </div>
+  <div class="firma">
+    <p>HEY! CHAR · <a href="https://hrinfluencestrategy.com.ar">hrinfluencestrategy.com.ar</a></p>
+  </div>
+</div>
+
+<script>
+  const v = document.getElementById('v'), tapa = document.getElementById('tapa');
+  tapa.addEventListener('click', () => {
+    v.muted = false; v.currentTime = 0;
+    v.play().then(() => { tapa.hidden = true; }).catch(() => {
+      // si el navegador igual lo bloquea, al menos que se vea
+      v.muted = true; v.play(); tapa.hidden = true;
+    });
+  });
+  v.addEventListener('ended', () => { tapa.hidden = false; });
+</script>
+</body>
+</html>
